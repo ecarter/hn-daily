@@ -1,0 +1,13 @@
+[project]
+name = "hn-daily"
+version = "0.1.0"
+description = "A daily visual digest of the Hacker News front page"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic",
+    "httpx",
+    "websocket-client>=1.9.2",
+]
+
+[tool.uv]
+package = false

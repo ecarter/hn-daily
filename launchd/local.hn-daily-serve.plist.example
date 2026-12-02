@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The digest pages, always on, read-only: http://localhost:3233 (the port is set in the config;
+  serve.py listens on all interfaces, so the LAN can reach it too).
+  Template: replace __REPO__ and __HOME__ as for local.hn-daily.plist.example, then copy to
+  ~/Library/LaunchAgents and `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.hn-daily-serve.plist`.
+  Stop: `launchctl bootout gui/$(id -u)/local.hn-daily-serve`.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.hn-daily-serve</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO__/.venv/bin/python</string>
+    <string>__REPO__/serve.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO__</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/hn-daily/serve.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/hn-daily/serve.log</string>
+</dict>
+</plist>

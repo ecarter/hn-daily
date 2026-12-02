@@ -1,0 +1,48 @@
+# hn-daily settings. Read on every run; no restart needed.
+#
+# These are the defaults. To change any of them for your own setup, put just those keys in
+# config.local.toml next to this file (gitignored). Its keys replace the ones here; lists such as
+# `interests` are replaced whole, not appended to.
+
+model = "claude-sonnet-5-5"
+effort = "medium"
+
+# Front-page stories to cover, by current rank.
+top_n = 50
+# Stories from the last day that scored well but are no longer in the top_n.
+missed_max = 15
+missed_min_points = 150
+missed_window_hours = 30
+# A story shown in a digest within this many days is not covered again.
+repeat_days = 7
+
+# The API key is read from ~/.env by this name, never from the inherited environment.
+key_env = "ANTHROPIC_API_KEY"
+
+# serve.py serves site/ on this port.
+port = 3233
+
+# Upload site/ to Cloudflare Pages (tools/deploy.sh) after each build. Leave off unless the site is
+# meant to be reachable there (put it behind Cloudflare Access if it should stay private).
+deploy = false
+# The direct-upload Pages project to deploy to, and a file that sets CLOUDFLARE_API_TOKEN
+# (sourced by tools/deploy.sh; `~` is expanded).
+pages_project = ""
+pages_token_file = "~/.config/hn-daily/cloudflare-pages-token.env"
+
+# Where the page is read; the first one goes in the notification. Empty: http://localhost:<port>.
+urls = []
+
+# Command run after each build with the message text as its first argument and, when there is one,
+# the path of a JPEG of the top pick as its second. Empty: no notification. Example:
+# notify = ["~/bin/notify-phone"]   (`~` in the first item is expanded)
+notify = []
+
+# Pinned to the top of the page when a story fits one of these.
+interests = [
+  "graphics programming and rendering",
+  "programming languages and compilers",
+  "LLMs and AI coding tools",
+  "hardware hacking and electronics",
+  "self-hosting and home networking",
+]

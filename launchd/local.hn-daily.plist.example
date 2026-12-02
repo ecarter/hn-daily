@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Builds the day's digest at 05:00 so the batch is done well before 07:00.
+  Template: replace __REPO__ with the checkout's path and __HOME__ with your home directory
+  (README.md, "Schedule", has a command that does it), then copy to ~/Library/LaunchAgents and
+  `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.hn-daily.plist`.
+  Stop: `launchctl bootout gui/$(id -u)/local.hn-daily`.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.hn-daily</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO__/.venv/bin/python</string>
+    <string>-m</string>
+    <string>hn_daily</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO__</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>5</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <!-- Standard rather than Background: as Background its headless Chromes are throttled behind other
+       nightly jobs, and most screenshots time out. -->
+  <key>ProcessType</key>
+  <string>Standard</string>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/hn-daily/build.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/hn-daily/build.log</string>
+</dict>
+</plist>

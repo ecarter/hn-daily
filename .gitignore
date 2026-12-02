@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+site/
+# Machine-specific settings laid over config.toml.
+config.local.toml
